@@ -6,7 +6,7 @@
 
 <img alt="C#" src="https://img.shields.io/badge/C%23-239120?style=flat-square"> <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?style=flat-square"> <img alt="Windows Forms" src="https://img.shields.io/badge/UI-Windows%20Forms-0078D4?style=flat-square"> <img alt="Windows" src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square">
 
-[**키오스크 화면 재현 · 37초**](https://github.com/KimChaeYeon12/CoinLaundry/releases/download/demo/CoinLaundry.mp4) · [소스 코드](src/)
+[**키오스크 화면 재현 · 37초**](https://github.com/KimChaeYeon12/CoinLaundry/releases/download/demo/CoinLaundry.mp4) · [소스 코드](CoinLaundry/src/)
 
 </div>
 
@@ -35,7 +35,7 @@
 
 ## 시연 영상
 
-[![키오스크 화면 재현 · 37초 미리보기](docs/demo/preview.gif)](https://github.com/KimChaeYeon12/CoinLaundry/releases/download/demo/CoinLaundry.mp4)
+[![키오스크 화면 재현 · 37초 미리보기](CoinLaundry/docs/demo/preview.gif)](https://github.com/KimChaeYeon12/CoinLaundry/releases/download/demo/CoinLaundry.mp4)
 
 원본 WinForms 화면을 테스트 환경에서 실행해 만든 재현 영상입니다. 회원 번호와 결제 응답은 테스트 값이며 마지막 장면은 타이머를 앞당겨 확인했습니다.
 
@@ -50,12 +50,12 @@
 
 | 담당 영역 | 구현 내용 | 주요 코드 |
 | --- | --- | --- |
-| 회원권 충전 | 회원 번호를 확인하고 선택한 금액을 잔액에 더한 뒤 충전 메뉴를 닫습니다. | [MainForm.cs](src/MainForm.cs#L111) |
-| 회원·비회원 분기 | 회원 번호가 비어 있으면 안내하고 선택한 이용자 유형을 기기 선택 화면에 전달합니다. | [UserTypeForm.cs](src/UserTypeForm.cs#L18) |
-| 기기 선택 | 사용 중인 기기의 남은 시간을 안내하고 세탁과 건조에 맞는 옵션을 표시합니다. | [MachineForm.cs](src/MachineForm.cs#L78) |
-| 결제 처리 | 미선택·잔액 부족·결제 취소를 처리하고 결제 완료 후 이용 시간을 설정합니다. | [MachineForm.cs](src/MachineForm.cs#L152) |
-| 시간 관리 | 1초마다 각 기기의 남은 시간을 줄이고 종료 시 사용 상태를 해제합니다. | [MainForm.cs](src/MainForm.cs#L29) |
-| 현황 표시 | 8대의 상태와 남은 시간을 분·초로 표시합니다. | [StatusForm.cs](src/StatusForm.cs#L32) |
+| 회원권 충전 | 회원 번호를 확인하고 선택한 금액을 잔액에 더한 뒤 충전 메뉴를 닫습니다. | [MainForm.cs](CoinLaundry/src/MainForm.cs#L111) |
+| 회원·비회원 분기 | 회원 번호가 비어 있으면 안내하고 선택한 이용자 유형을 기기 선택 화면에 전달합니다. | [UserTypeForm.cs](CoinLaundry/src/UserTypeForm.cs#L18) |
+| 기기 선택 | 사용 중인 기기의 남은 시간을 안내하고 세탁과 건조에 맞는 옵션을 표시합니다. | [MachineForm.cs](CoinLaundry/src/MachineForm.cs#L78) |
+| 결제 처리 | 미선택·잔액 부족·결제 취소를 처리하고 결제 완료 후 이용 시간을 설정합니다. | [MachineForm.cs](CoinLaundry/src/MachineForm.cs#L152) |
+| 시간 관리 | 1초마다 각 기기의 남은 시간을 줄이고 종료 시 사용 상태를 해제합니다. | [MainForm.cs](CoinLaundry/src/MainForm.cs#L29) |
+| 현황 표시 | 8대의 상태와 남은 시간을 분·초로 표시합니다. | [StatusForm.cs](CoinLaundry/src/StatusForm.cs#L32) |
 
 ## 기능별 화면
 
@@ -66,11 +66,11 @@
 
 | 메인 화면 | 충전 금액 네 가지 |
 | :---: | :---: |
-| ![메인 화면](docs/demo/home.png) | ![충전 금액 네 가지](docs/demo/charge.png) |
+| ![메인 화면](CoinLaundry/docs/demo/home.png) | ![충전 금액 네 가지](CoinLaundry/docs/demo/charge.png) |
 
 | 1만 원 충전 후 잔액 | 회원과 비회원 선택 |
 | :---: | :---: |
-| ![1만 원 충전 후 잔액](docs/demo/balance.png) | ![회원과 비회원 선택](docs/demo/user.png) |
+| ![1만 원 충전 후 잔액](CoinLaundry/docs/demo/balance.png) | ![회원과 비회원 선택](CoinLaundry/docs/demo/user.png) |
 
 </details>
 
@@ -81,11 +81,11 @@
 
 | 세탁기 1번 · 표준 세탁 | 결제 후 30분 시작 |
 | :---: | :---: |
-| ![세탁기 1번 · 표준 세탁](docs/demo/wash.png) | ![결제 후 30분 시작](docs/demo/running.png) |
+| ![세탁기 1번 · 표준 세탁](CoinLaundry/docs/demo/wash.png) | ![결제 후 30분 시작](CoinLaundry/docs/demo/running.png) |
 
 | 사용 중인 기기의 남은 시간 | 비회원 · 건조기 3번 40분 선택 |
 | :---: | :---: |
-| ![사용 중인 기기의 남은 시간](docs/demo/busy.png) | ![비회원 · 건조기 3번 40분 선택](docs/demo/dry.png) |
+| ![사용 중인 기기의 남은 시간](CoinLaundry/docs/demo/busy.png) | ![비회원 · 건조기 3번 40분 선택](CoinLaundry/docs/demo/dry.png) |
 
 </details>
 
@@ -96,28 +96,29 @@
 
 | 세탁과 건조 동시 이용 | 세탁 종료 · 건조 10분 남음 |
 | :---: | :---: |
-| ![세탁과 건조 동시 이용](docs/demo/status.png) | ![세탁 종료 · 건조 10분 남음](docs/demo/done.png) |
+| ![세탁과 건조 동시 이용](CoinLaundry/docs/demo/status.png) | ![세탁 종료 · 건조 10분 남음](CoinLaundry/docs/demo/done.png) |
 
 </details>
 
 ## 프로젝트 구조
 
+아래 경로는 [`CoinLaundry/`](CoinLaundry/) 폴더를 기준으로 합니다.
+
 | 경로 | 설명 |
 | --- | --- |
-| [`README.md`](README.md) | 프로젝트 개요, 담당 기능, 시연 영상과 코드 설명 |
-| [`src/CoinLaundry.sln`](src/CoinLaundry.sln) | 키오스크 솔루션 |
-| [`src/Program.cs`](src/Program.cs) | 프로그램 시작 및 메인 화면 호출 |
-| [`src/MainForm.cs`](src/MainForm.cs) | 회원권 잔액과 마일리지, 세탁기 및 건조기 이용 시간 관리 |
-| [`src/UserTypeForm.cs`](src/UserTypeForm.cs) | 회원 번호 입력과 비회원 이용 선택 |
-| [`src/MachineForm.cs`](src/MachineForm.cs) | 기기 선택, 코스별 요금 계산, 결제 처리 |
-| [`src/StatusForm.cs`](src/StatusForm.cs) | 기기 8대의 사용 여부와 남은 시간 표시 |
-| [`docs/demo/`](docs/demo/) | 기능별 화면과 시연 영상 미리보기 |
+| [`src/CoinLaundry.sln`](CoinLaundry/src/CoinLaundry.sln) | 키오스크 솔루션 |
+| [`src/Program.cs`](CoinLaundry/src/Program.cs) | 프로그램 시작 및 메인 화면 호출 |
+| [`src/MainForm.cs`](CoinLaundry/src/MainForm.cs) | 회원권 잔액과 마일리지, 세탁기 및 건조기 이용 시간 관리 |
+| [`src/UserTypeForm.cs`](CoinLaundry/src/UserTypeForm.cs) | 회원 번호 입력과 비회원 이용 선택 |
+| [`src/MachineForm.cs`](CoinLaundry/src/MachineForm.cs) | 기기 선택, 코스별 요금 계산, 결제 처리 |
+| [`src/StatusForm.cs`](CoinLaundry/src/StatusForm.cs) | 기기 8대의 사용 여부와 남은 시간 표시 |
+| [`docs/demo/`](CoinLaundry/docs/demo/) | 기능별 화면과 시연 영상 미리보기 |
 
 ## 주요 코드 구성
 
 ### 회원 결제와 비회원 결제
 
-[btnStart_Click](src/MachineForm.cs#L152)은 기기 번호와 옵션을 먼저 확인합니다. 회원 잔액이 부족하거나 비회원이 카드 결제를 취소하면 이용 시간을 등록하기 전에 처리를 끝냅니다.
+[btnStart_Click](CoinLaundry/src/MachineForm.cs#L152)은 기기 번호와 옵션을 먼저 확인합니다. 회원 잔액이 부족하거나 비회원이 카드 결제를 취소하면 이용 시간을 등록하기 전에 처리를 끝냅니다.
 
 회원이 10,000원을 충전하고 표준 세탁을 선택한 경우입니다.
 
@@ -129,7 +130,7 @@
 
 ### 기기별 남은 시간
 
-[MainTimer_Tick](src/MainForm.cs#L29)은 1초마다 세탁기와 건조기의 잔여 시간 배열을 확인합니다. 사용 중인 기기의 값만 1초씩 줄입니다. [UpdateStatus](src/StatusForm.cs#L32)는 같은 배열을 읽어 각 기기의 남은 시간을 분과 초로 표시합니다.
+[MainTimer_Tick](CoinLaundry/src/MainForm.cs#L29)은 1초마다 세탁기와 건조기의 잔여 시간 배열을 확인합니다. 사용 중인 기기의 값만 1초씩 줄입니다. [UpdateStatus](CoinLaundry/src/StatusForm.cs#L32)는 같은 배열을 읽어 각 기기의 남은 시간을 분과 초로 표시합니다.
 
 세탁 30분과 건조 40분을 동시에 시작하면 30분 뒤 세탁기는 다시 선택할 수 있고 건조기에는 10분이 남습니다.
 
