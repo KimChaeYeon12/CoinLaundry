@@ -1,45 +1,52 @@
-<h1 align="center">🧺 CoinLaundry — 코인세탁 키오스크</h1>
+<div align="center">
 
-<p align="center"><img alt="C#" src="https://img.shields.io/badge/C%23-239120?style=flat-square"> <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&amp;logo=dotnet&amp;logoColor=white"> <img alt="Windows Forms" src="https://img.shields.io/badge/UI-Windows%20Forms-0078D4?style=flat-square"> <img alt="Windows" src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square"></p>
+# CoinLaundry
 
-<p align="center">세탁기와 건조기를 선택해 이용 요금을 결제하고, 기기별 남은 시간을 확인하는 Windows 키오스크입니다.</p>
+### 코인세탁 키오스크
 
-> **개인 프로젝트**로 이용자 선택, 요금 계산, 회원권 관리, 기기별 타이머와 이용 현황 화면을 직접 구현했습니다.
+<img alt="C#" src="https://img.shields.io/badge/C%23-239120?style=flat-square"> <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?style=flat-square"> <img alt="Windows Forms" src="https://img.shields.io/badge/UI-Windows%20Forms-0078D4?style=flat-square"> <img alt="Windows" src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square">
 
----
+[**키오스크 화면 재현 · 37초**](https://github.com/KimChaeYeon12/CoinLaundry/releases/download/demo/CoinLaundry.mp4) · [소스 코드](src/)
 
-## 📌 프로젝트 개요
+</div>
 
-세탁기 4대와 건조기 4대를 한 화면에서 관리합니다. 회원은 충전한 잔액으로 결제하고 비회원은 카드 결제 확인 절차를 거칩니다. 결제와 기기 작동은 프로그램 안에서 시뮬레이션합니다.
+## 프로젝트 개요
 
-| 개발 기간 | 참여 형태 | 담당 범위 |
-| --- | --- | --- |
-| 2026.07.30 – 2026.07.31 | 개인 프로젝트 | 전체 설계 및 구현 |
+세탁이나 건조를 선택하면 기기 번호별로 남은 시간이 표시됩니다. 비어 있는 기기를 골라 세탁 코스나 건조 시간을 정하면 결제할 금액이 나옵니다.
 
----
+회원은 충전한 잔액에서 요금을 내고 결제 금액의 2%를 마일리지로 적립합니다. 비회원은 카드 결제 확인 창을 거칩니다. 결제와 기기 작동은 모두 프로그램 안에서 재현했습니다.
 
-## 🎥 시연
+| 항목 | 내용 |
+| --- | --- |
+| 프로젝트명 | 코인세탁 키오스크 |
+| 개발 기간 | 2026.07.30 ~ 2026.07.31 |
+| 개발 인원 | 1명 (개인 프로젝트) |
+| 관리 대상 | 세탁기 4대, 건조기 4대 |
+| 담당 업무 | 이용자 선택, 회원권 충전, 요금 계산, 결제, 기기별 시간 관리 |
 
-[**키오스크 화면 재현 · 37초**](https://github.com/KimChaeYeon12/CoinLaundry/releases/download/demo/CoinLaundry.mp4)　·　[소스 코드](src/)
+## 개발 환경 / 기술 스택
+
+| 구분 | 사용 기술 |
+| --- | --- |
+| 개발 언어 | C# |
+| 개발 환경 | Windows, Visual Studio, .NET 8 |
+| 화면 구성 | Windows Forms |
+| 시간 관리 | System.Windows.Forms.Timer, 기기별 잔여 시간 배열 |
+
+## 시연 영상
 
 [![키오스크 화면 재현 · 37초 미리보기](docs/demo/preview.gif)](https://github.com/KimChaeYeon12/CoinLaundry/releases/download/demo/CoinLaundry.mp4)
 
 원본 WinForms 화면을 테스트 환경에서 실행해 만든 재현 영상입니다. 회원 번호와 결제 응답은 테스트 값이며 마지막 장면은 타이머를 앞당겨 확인했습니다.
 
----
+## 요금과 이용 시간
 
-## ✨ 주요 기능
+| 기기 | 선택 옵션 | 동작 |
+| --- | --- | --- |
+| 세탁기 | 표준 4,000원 · 강력 5,000원 · 섬세 6,000원 | 코스와 관계없이 30분 동안 동작합니다. |
+| 건조기 | 30분 3,000원 · 40분 4,000원 · 50분 5,000원 | 선택한 시간만큼 타이머를 설정합니다. |
 
-| 구분 | 기능 |
-| --- | --- |
-| 이용자 선택 | 세탁·건조 선택 후 회원 번호 입력 또는 비회원 이용 |
-| 회원권 관리 | 1만·3만·5만·10만 원 충전, 결제 금액 차감, 2% 마일리지 적립 |
-| 요금 계산 | 세탁 코스 3종과 건조 시간 3종의 이용 요금 계산 |
-| 이용 현황 | 기기별 사용 여부와 남은 시간 표시, 종료 시 이용 가능 상태로 전환 |
-
----
-
-## 👩‍💻 담당 역할 — 전체 설계 및 구현
+## 구현 기능
 
 | 담당 영역 | 구현 내용 | 주요 코드 |
 | --- | --- | --- |
@@ -50,47 +57,12 @@
 | 시간 관리 | 1초마다 각 기기의 남은 시간을 줄이고 종료 시 사용 상태를 해제합니다. | [MainForm.cs](src/MainForm.cs#L29) |
 | 현황 표시 | 8대의 상태와 남은 시간을 분·초로 표시합니다. | [StatusForm.cs](src/StatusForm.cs#L32) |
 
----
+## 기능별 화면
 
-## 🔄 이용 흐름
+<details open>
+<summary><strong>1. 충전과 이용자 선택</strong></summary>
 
-이용자 선택 → 기기와 옵션 선택 → 결제 확인 → 타이머 시작 → 이용 종료
-
----
-
-## 🧾 요금과 이용 시간
-
-| 기기 | 선택 옵션 | 동작 |
-| --- | --- | --- |
-| 세탁기 | 표준 4,000원 · 강력 5,000원 · 섬세 6,000원 | 코스와 관계없이 30분 동안 동작합니다. |
-| 건조기 | 30분 3,000원 · 40분 4,000원 · 50분 5,000원 | 선택한 시간만큼 타이머를 설정합니다. |
-
-회원 결제 금액의 2%를 마일리지로 적립합니다. 결제와 기기 동작은 WinForms 프로그램 안에서 시뮬레이션합니다.
-
----
-
-## 💡 핵심 구현
-
-### 결제 금액과 기기 상태를 함께 갱신하는 과정
-
-회원이 10,000원을 충전하고 표준 세탁을 선택하면 4,000원을 차감하고 80P를 적립합니다. 결제 후 잔액은 6,000원이며 세탁기 타이머는 30분에서 시작합니다.
-
-```text
-결제 후 잔액 = 충전 잔액 − 선택한 옵션의 요금
-적립 포인트 = 결제 금액 × 2 ÷ 100
-```
-
-### 기기별로 독립된 타이머
-
-`MainForm`이 세탁기와 건조기의 남은 시간을 두 배열로 관리합니다. 기기 선택 화면과 이용 현황 화면은 같은 값을 읽습니다. 30분 세탁과 40분 건조를 동시에 시작하면 세탁이 끝난 시점에 건조 시간은 10분이 남습니다.
-
----
-
-## 🖥️ 기능별 화면
-
-### 1. 충전과 이용자 선택
-
-회원 번호 입력 후 1만·3만·5만·10만 원 가운데 충전할 금액을 선택합니다. 번호 입력을 취소하거나 비워 두면 충전 메뉴를 닫습니다.
+충전 금액은 1만 원, 3만 원, 5만 원, 10만 원 중에서 선택합니다.
 
 | 메인 화면 | 충전 금액 네 가지 |
 | :---: | :---: |
@@ -100,9 +72,12 @@
 | :---: | :---: |
 | ![1만 원 충전 후 잔액](docs/demo/balance.png) | ![회원과 비회원 선택](docs/demo/user.png) |
 
-### 2. 요금 계산과 결제
+</details>
 
-사용 중인 기기를 선택하면 남은 시간을 표시합니다. 새로 이용할 때는 기기와 옵션이 선택됐는지 확인합니다. 잔액이 부족하면 차감 전에 중단하고 비회원이 카드 결제를 취소하면 타이머를 시작하지 않습니다. 회원 결제 예시에서는 1만 원에서 4천 원을 차감하고 80P를 적립합니다.
+<details>
+<summary><strong>2. 요금 계산과 결제</strong></summary>
+
+왼쪽은 기기와 옵션을 고르는 화면이고 오른쪽은 결제 후 남은 시간입니다.
 
 | 세탁기 1번 · 표준 세탁 | 결제 후 30분 시작 |
 | :---: | :---: |
@@ -112,47 +87,50 @@
 | :---: | :---: |
 | ![사용 중인 기기의 남은 시간](docs/demo/busy.png) | ![비회원 · 건조기 3번 40분 선택](docs/demo/dry.png) |
 
-### 3. 타이머와 기기 상태
+</details>
 
-세탁과 건조의 남은 시간을 기기별로 관리합니다. 오른쪽 화면은 테스트에서 30분에 해당하는 타이머 처리를 한 뒤의 결과입니다.
+<details>
+<summary><strong>3. 타이머와 기기 상태</strong></summary>
+
+테스트에서 타이머를 30분 앞당겨 세탁이 끝난 뒤 건조 시간만 남는지 확인했습니다.
 
 | 세탁과 건조 동시 이용 | 세탁 종료 · 건조 10분 남음 |
 | :---: | :---: |
 | ![세탁과 건조 동시 이용](docs/demo/status.png) | ![세탁 종료 · 건조 10분 남음](docs/demo/done.png) |
 
----
+</details>
 
-## 🛠️ 기술 스택
+## 프로젝트 구조
 
-| 구분 | 사용 기술 |
+| 경로 | 설명 |
 | --- | --- |
-| 개발 환경 | C# · .NET 8 · Windows Forms |
-| 화면과 상태 관리 | WinForms 이벤트 · Timer · 기기별 상태 배열 |
+| [`README.md`](README.md) | 프로젝트 개요, 담당 기능, 시연 영상과 코드 설명 |
+| [`src/CoinLaundry.sln`](src/CoinLaundry.sln) | 키오스크 솔루션 |
+| [`src/Program.cs`](src/Program.cs) | 프로그램 시작 및 메인 화면 호출 |
+| [`src/MainForm.cs`](src/MainForm.cs) | 회원권 잔액과 마일리지, 세탁기 및 건조기 이용 시간 관리 |
+| [`src/UserTypeForm.cs`](src/UserTypeForm.cs) | 회원 번호 입력과 비회원 이용 선택 |
+| [`src/MachineForm.cs`](src/MachineForm.cs) | 기기 선택, 코스별 요금 계산, 결제 처리 |
+| [`src/StatusForm.cs`](src/StatusForm.cs) | 기기 8대의 사용 여부와 남은 시간 표시 |
+| [`docs/demo/`](docs/demo/) | 기능별 화면과 시연 영상 미리보기 |
 
----
+## 주요 코드 구성
 
-## 📁 저장소 구조
+### 회원 결제와 비회원 결제
 
-```text
-CoinLaundry/
-├── src/
-│   ├── CoinLaundry.sln        Visual Studio 솔루션
-│   ├── MainForm.cs            회원권 충전과 시간 관리
-│   ├── UserTypeForm.cs        이용자 유형 선택
-│   ├── MachineForm.cs         기기·요금 선택과 결제
-│   └── StatusForm.cs          전체 기기 현황
-├── docs/demo/                  기능별 이미지와 시연 미리보기
-└── README.md
-```
+[btnStart_Click](src/MachineForm.cs#L152)은 기기 번호와 옵션을 먼저 확인합니다. 회원 잔액이 부족하거나 비회원이 카드 결제를 취소하면 이용 시간을 등록하기 전에 처리를 끝냅니다.
 
----
+회원이 10,000원을 충전하고 표준 세탁을 선택한 경우입니다.
 
-## 🔧 빌드 및 실행
+| 항목 | 결제 전 | 결제 후 |
+| --- | ---: | ---: |
+| 회원권 잔액 | 10,000원 | 6,000원 |
+| 마일리지 | 0P | 80P |
+| 세탁기 남은 시간 | 0분 | 30분 |
 
-Windows에서 .NET 8 SDK와 Visual Studio의 .NET 데스크톱 개발 도구를 설치하고 [CoinLaundry.sln](src/CoinLaundry.sln)을 엽니다. 또는 저장소의 최상위 폴더에서 다음 명령을 실행합니다.
+### 기기별 남은 시간
 
-```powershell
-dotnet run --project src/CoinLaundry.csproj
-```
+[MainTimer_Tick](src/MainForm.cs#L29)은 1초마다 세탁기와 건조기의 잔여 시간 배열을 확인합니다. 사용 중인 기기의 값만 1초씩 줄입니다. [UpdateStatus](src/StatusForm.cs#L32)는 같은 배열을 읽어 각 기기의 남은 시간을 분과 초로 표시합니다.
 
-표준 세탁을 시작한 뒤 같은 기기를 다시 선택해 보세요. 진행 중인 기기를 중복 선택할 수 없는지, 이용 현황 화면에서 해당 기기의 남은 시간이 감소하는지 확인할 수 있습니다.
+세탁 30분과 건조 40분을 동시에 시작하면 30분 뒤 세탁기는 다시 선택할 수 있고 건조기에는 10분이 남습니다.
+
+회원 번호는 입력 여부만 확인합니다. 잔액과 마일리지는 프로그램을 실행하는 동안 메모리에 보관하며 회원 번호별로 따로 저장하지 않습니다.
